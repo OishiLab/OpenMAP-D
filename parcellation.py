@@ -66,16 +66,15 @@ def main():
         
         elif i % 5 == 2:
             nib.save(nii, os.path.join(output_dir, f"{save}"))
-            data2 = processing.conform(odata, out_shape=(256, 256, 256), voxel_size=(0.6, 0.6, 0.6), order=1)
+            data2 = processing.conform(odata, out_shape=(224, 224, 224), voxel_size=(0.6, 0.6, 0.6), order=0)
         
         elif i % 5 == 3:
             nib.save(nii, os.path.join(output_dir, f"{save}"))
-            data3 = processing.conform(odata, out_shape=(256, 256, 256), voxel_size=(0.6, 0.6, 0.6), order=1)
+            data3 = processing.conform(odata, out_shape=(224, 224, 224), voxel_size=(0.6, 0.6, 0.6), order=0)
         
         else:
             nib.save(nii, os.path.join(output_dir, f"{save}"))
-            data4 = processing.conform(odata, out_shape=(256, 256, 256), voxel_size=(0.6, 0.6, 0.6), order=1)    
-            
+            data4 = processing.conform(odata, out_shape=(224, 224, 224), voxel_size=(0.6, 0.6, 0.6), order=0)   
             parcellated = parcellation(out_e, data0, data1, data2, data3, data4, pnet_c, pnet_s, pnet_a, device)
             separated = hemisphere(out_e, data0, data1, hnet_c, hnet_a, device)
             output = postprocessing(parcellated, separated)

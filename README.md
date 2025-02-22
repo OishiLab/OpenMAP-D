@@ -1,7 +1,7 @@
 ![OpenMAP_Logo_with_name](https://github.com/OishiLab/OpenMAP-T1/assets/64403395/9ce68146-eeb7-4ce0-bd49-73f1c7ded4d8)
 
-# OpenMAP-Di-V2
-**OpenMAP-Di parcellates the whole brain into 168 anatomical regions based on JHU-atlas in 60 (sec/case).**
+# OpenMAP-D
+**OpenMAP-D parcellates the whole brain into 168 anatomical regions based on JHU-atlas in 60 (sec/case).**
 
 ## Installation Instructions
 0. install python and make virtual environment<br>
@@ -9,7 +9,7 @@ python3.8 or later is recommended.
 
 1. Clone this repository:
 ```
-git clone -b v2.0.0 https://github.com/OishiLab/OpenMAP-Di.git
+git clone https://github.com/OishiLab/OpenMAP-D.git
 ```
 2. Please install PyTorch compatible with your environment.<br>
 https://pytorch.org/
@@ -82,7 +82,7 @@ MODEL_DIRNAME/
 ```
 
 ## FAQ
-* **How much GPU memory do I need to run OpenMAP-Di?** <br>
+* **How much GPU memory do I need to run OpenMAP-D?** <br>
 We ran all our experiments on NVIDIA TITAN RTX GPUs with 24 GB memory. For inference you will need less, but since inference in implemented by exploiting the fully convolutional nature of CNNs the amount of memory required depends on your image. Typical image should run with less than 4 GB of GPU memory consumption. If you run into out of memory problems please check the following: 1) Make sure the voxel spacing of your data is correct and 2) Ensure your MRI image only contains the head region.
 
 * **Will you provide the training code as well?** <br>
