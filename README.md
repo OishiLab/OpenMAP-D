@@ -2,6 +2,7 @@
 
 # OpenMAP-D
 **OpenMAP-D parcellates the whole brain into 168 anatomical regions based on JHU-atlas in 60 (sec/case).**
+(CSF label includes eyeball)
 
 ## Installation Instructions
 0. install python and make virtual environment<br>
@@ -28,7 +29,7 @@ pip install -r requirements.txt
 ```
 
 ## How to use it
-Using OpenMAP-Di is straightforward. You can use it in any terminal on your linux system. We provide CPU as well as GPU support. Running on GPU is a lot faster though and should always be preferred. Here is a minimalistic example of how you can use OpenMAP-Di.
+Using OpenMAP-Di is straightforward. You can use it in any terminal on your linux system. We provide CPU as well as GPU support. Running on GPU is a lot faster though and should always be preferred. Here is a minimalistic example of how you can use OpenMAP-D.
 ```
 python3 parcellation.py -i INPUT_DIRNAME -o OUTPUT_DIRNAME -m MODEL_DIRNAME
 ```
@@ -40,7 +41,7 @@ If the error occurs for Windows users, please change ```Python3``` to ```Python`
 
 ## How to download the pretrained model.
 You can get the pretrained model from the this link.
-[Link of pretrained model](https://forms.office.com/Pages/ResponsePage.aspx?id=OPSkn-axO0eAP4b4rt8N7Iz6VabmlEBIhG4j3FiMk75UNkxFRk5IRkY3MjJaNU9POUZBNlNQRzUxVy4u)
+[Link of pretrained model](please_change_link_path)
 
 ## Folder
 All images you input must be in NifTi format and have a .nii extension.
