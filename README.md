@@ -1,7 +1,7 @@
 ![OpenMAP_Logo_with_name](https://github.com/OishiLab/OpenMAP-T1/assets/64403395/9ce68146-eeb7-4ce0-bd49-73f1c7ded4d8)
 
 # OpenMAP-D
-**OpenMAP-D parcellates the whole brain into 168 anatomical regions based on JHU-atlas in 60 (sec/case).**<br>
+**OpenMAP-D parcellates Adult's DTI into 168 anatomical regions based on JHU-atlas in 60 (sec/case).**<br>
 (CSF label includes eyeball)
 
 ## Installation Instructions
@@ -29,7 +29,7 @@ pip install -r requirements.txt
 ```
 
 ## How to use it
-Using OpenMAP-Di is straightforward. You can use it in any terminal on your linux system. We provide CPU as well as GPU support. Running on GPU is a lot faster though and should always be preferred. Here is a minimalistic example of how you can use OpenMAP-D.
+Using OpenMAP-D is straightforward. You can use it in any terminal on your linux system. We provide CPU as well as GPU support. Running on GPU is a lot faster though and should always be preferred. Here is a minimalistic example of how you can use OpenMAP-D.
 ```
 python3 parcellation.py -i INPUT_DIRNAME -o OUTPUT_DIRNAME -m MODEL_DIRNAME
 ```
@@ -61,11 +61,11 @@ INPUT_DIRNAME/
 
 OUTPUT_DIRNAME/
   ├ A/
-  |   ├ A.nii # input image
+  |   ├ A_0*.nii # input image
   |   ├ A_volume.csv # volume information (mm^3)
   |   └ A_168.nii # parcellation map
   └ B/
-      ├ B.nii
+      ├ B_0*.nii
       ├ B_volume.csv
       └ B_168.nii
   |
