@@ -1,7 +1,7 @@
 ![OpenMAP_Logo_with_name](https://github.com/OishiLab/OpenMAP-T1/assets/64403395/9ce68146-eeb7-4ce0-bd49-73f1c7ded4d8)
 
 # OpenMAP-D
-**OpenMAP-D parcellates the whole brain into 168 anatomical regions based on JHU-atlas in 60 (sec/case).**
+**OpenMAP-D parcellates the whole brain into 168 anatomical regions based on JHU-atlas in 60 (sec/case).**<br>
 (CSF label includes eyeball)
 
 ## Installation Instructions
