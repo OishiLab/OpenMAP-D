@@ -41,7 +41,7 @@ If the error occurs for Windows users, please change ```Python3``` to ```Python`
 
 ## How to download the pretrained model.
 You can get the pretrained model from the this link.
-[Link of pretrained model]([please_change_link_path](https://drive.google.com/drive/folders/1vQOtnr0jrMj4BtBSq-aRTc0Arr0f-7RK?usp=drive_link))
+[Link of pretrained model!](https://drive.google.com/drive/folders/1vQOtnr0jrMj4BtBSq-aRTc0Arr0f-7RK?usp=drive_link)
 
 ## Folder
 All images you input must be in NifTi format and have a .nii extension.
