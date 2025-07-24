@@ -19,19 +19,19 @@ def parcellate(voxel, model, device):
         return box
     
 def parcellation(out_e, data0, data1, data2, data3, data4, pnet_c, pnet_s, pnet_a, device):
-    data0 = processing.conform(data0, out_shape=(224, 224, 224), voxel_size=(0.6, 0.6, 0.6), order=0)
+    data0 = processing.conform(data0, out_shape=(224, 224, 224), voxel_size=(1.0, 1.0, 1.0), order=0)
     voxel0 = (data0.get_fdata() * out_e).astype(np.float32)
     voxel0 = normalize_dwib0(voxel0)[np.newaxis]
-    data1 = processing.conform(data1, out_shape=(224, 224, 224), voxel_size=(0.6, 0.6, 0.6), order=0)
+    data1 = processing.conform(data1, out_shape=(224, 224, 224), voxel_size=(1.0, 1.0, 1.0), order=0)
     voxel1 = (data1.get_fdata() * out_e).astype(np.float32)
     voxel1 = normalize_dwib0(voxel1)[np.newaxis]
-    data2 = processing.conform(data2, out_shape=(224, 224, 224), voxel_size=(0.6, 0.6, 0.6), order=0)
+    data2 = processing.conform(data2, out_shape=(224, 224, 224), voxel_size=(1.0, 1.0, 1.0), order=0)
     voxel2 = (data2.get_fdata() * out_e).astype(np.float32)
     voxel2 = normalize(voxel2)[np.newaxis]
-    data3 = processing.conform(data3, out_shape=(224, 224, 224), voxel_size=(0.6, 0.6, 0.6), order=0)
+    data3 = processing.conform(data3, out_shape=(224, 224, 224), voxel_size=(1.0, 1.0, 1.0), order=0)
     voxel3 = (data3.get_fdata() * out_e).astype(np.float32)
     voxel3 = normalize(voxel3)[np.newaxis]
-    data4 = processing.conform(data4, out_shape=(224, 224, 224), voxel_size=(0.6, 0.6, 0.6), order=0)
+    data4 = processing.conform(data4, out_shape=(224, 224, 224), voxel_size=(1.0, 1.0, 1.0), order=0)
     voxel4 = (data4.get_fdata() * out_e).astype(np.float32)
     voxel4 = normalize(voxel4)[np.newaxis]
     

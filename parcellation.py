@@ -62,19 +62,22 @@ def main():
             
             odata, data1 = preprocessing(path, save)
             out_e = stripping(data0, data1, ssnet, device)
+            out_e = nib.Nifti1Image(out_e.astype(np.uint16), affine=data1.affine)
+            out_e = processing.conform(out_e, out_shape=(224, 224, 224), voxel_size=(1.0, 1.0, 1.0), order=0)
+            out_e = out_e.get_fdata()
             os.remove(f"N4/{save}")
         
         elif i % 5 == 2:
             nib.save(nii, os.path.join(output_dir, f"{save}"))
-            data2 = processing.conform(odata, out_shape=(224, 224, 224), voxel_size=(0.6, 0.6, 0.6), order=0)
+            data2 = processing.conform(odata, out_shape=(224, 224, 224), voxel_size=(1.0, 1.0, 1.0), order=0)
         
         elif i % 5 == 3:
             nib.save(nii, os.path.join(output_dir, f"{save}"))
-            data3 = processing.conform(odata, out_shape=(224, 224, 224), voxel_size=(0.6, 0.6, 0.6), order=0)
+            data3 = processing.conform(odata, out_shape=(224, 224, 224), voxel_size=(1.0, 1.0, 1.0), order=0)
         
         else:
             nib.save(nii, os.path.join(output_dir, f"{save}"))
-            data4 = processing.conform(odata, out_shape=(224, 224, 224), voxel_size=(0.6, 0.6, 0.6), order=0)   
+            data4 = processing.conform(odata, out_shape=(224, 224, 224), voxel_size=(1.0, 1.0, 1.0), order=0)   
             parcellated = parcellation(out_e, data0, data1, data2, data3, data4, pnet_c, pnet_s, pnet_a, device)
             separated = hemisphere(out_e, data0, data1, hnet_c, hnet_a, device)
             output = postprocessing(parcellated, separated)

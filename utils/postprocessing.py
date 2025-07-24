@@ -1,6 +1,6 @@
 import numpy as np
 
-def combine_maps(map_86, map_5, new_dict, index_dict, LR_dict):
+def combine_maps(map_86, map_5, new_dict, LR_dict):
     map86 = map_86.copy()
     LR_map = map_5.copy()
     map_left = map86 * (map_5 == 1)
