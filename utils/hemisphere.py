@@ -2,6 +2,7 @@ import numpy as np
 import torch
 from scipy.ndimage import binary_dilation, label, find_objects
 from utils.functions import normalize_dwib0
+from utils.functions import move_center
 from nibabel import processing
 
 
@@ -32,12 +33,12 @@ def remove_small_areas(brain_map, target_label):
 
     return brain_map
     
-def hemisphere(out_e, data0, data1, hnet_c, hnet_a, device):
+def hemisphere(out_e, data0, data1, hnet_c, hnet_a, shift, device):
     data0 = processing.conform(data0, out_shape=(224, 224, 224), voxel_size=(1.0, 1.0, 1.0), order=0)
-    voxel0 = (data0.get_fdata() * out_e).astype(np.float32)
+    voxel0 = move_center(data0, out_e, shift)
     voxel0 = normalize_dwib0(voxel0)[np.newaxis]
     data1 = processing.conform(data1, out_shape=(224, 224, 224), voxel_size=(1.0, 1.0, 1.0), order=0)
-    voxel1 = (data1.get_fdata() * out_e).astype(np.float32)
+    voxel1 = move_center(data1, out_e, shift)
     voxel1 = normalize_dwib0(voxel1)[np.newaxis]
     
     voxel = np.concatenate([voxel0, voxel1], axis=0)
