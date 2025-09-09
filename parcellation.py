@@ -15,7 +15,7 @@ from utils.parcellation import parcellation
 from utils.postprocessing import postprocessing
 from utils.preprocessing import preprocessing
 from utils.stripping import stripping
-from utils.make_csv import make_csv
+from utils.make_csv import make_csv, add_row_csv
 from utils.load_model import load_model
 
 tqdm = partial(std_tqdm, dynamic_ncols=True)
@@ -30,7 +30,7 @@ def create_parser():
 def main():
     # print(
     #     "\n#######################################################################\n"
-    #     "Please cite the following paper when using OpenMAP-T1:\n"
+    #     "Please cite the following paper when using OpenMAP-D:\n"
     #     "Kei Nishimaki, Kengo Onda, Kumpei Ikuta, Yuto Uchida, Hitoshi Iyatomi, Kenichi Oishi (2024).\n"
     #     "OpenMAP-T1: A Rapid Deep Learning Approach to Parcellate 280 Anatomical Regions to Cover the Whole Brain.\n"
     #     "paper: https://www.medrxiv.org/content/10.1101/2024.01.18.24301494v1.\n"
@@ -48,7 +48,7 @@ def main():
         odata = nib.squeeze_image(nib.as_closest_canonical(nib.load(path)))
         nii = nib.Nifti1Image(odata.get_fdata().astype(np.float32), affine=odata.affine)
 
-        if i % 5 == 0:
+        if "_00.nii" in save:
             dirname = save.replace("_00.nii", "")
             output_dir = f"{opt.o}/{dirname}"
             os.makedirs(output_dir, exist_ok=True)
@@ -57,7 +57,7 @@ def main():
             odata, data0 = preprocessing(path, save)
             os.remove(f"N4/{save}")
         
-        elif i % 5 == 1:
+        elif "_01.nii" in save:
             nib.save(nii, os.path.join(output_dir, f"{save}"))
             
             odata, data1 = preprocessing(path, save)
@@ -67,15 +67,15 @@ def main():
             out_e = out_e.get_fdata()
             os.remove(f"N4/{save}")
         
-        elif i % 5 == 2:
+        elif "_02.nii" in save:
             nib.save(nii, os.path.join(output_dir, f"{save}"))
             data2 = processing.conform(odata, out_shape=(224, 224, 224), voxel_size=(1.0, 1.0, 1.0), order=0)
         
-        elif i % 5 == 3:
+        elif "_03.nii" in save:
             nib.save(nii, os.path.join(output_dir, f"{save}"))
             data3 = processing.conform(odata, out_shape=(224, 224, 224), voxel_size=(1.0, 1.0, 1.0), order=0)
         
-        else:
+        elif "_04.nii" in save:
             nib.save(nii, os.path.join(output_dir, f"{save}"))
             data4 = processing.conform(odata, out_shape=(224, 224, 224), voxel_size=(1.0, 1.0, 1.0), order=0)   
             parcellated, shift = parcellation(out_e, data0, data1, data2, data3, data4, pnet_c, pnet_s, pnet_a, device)
@@ -85,10 +85,16 @@ def main():
             df = make_csv(output, dirname)
             df.to_csv(os.path.join(output_dir, f"{dirname}_volume.csv"), index=False)
 
-            nii = nib.Nifti1Image(output.astype(np.uint16), affine=data4.affine)
+            map = nib.Nifti1Image(output.astype(np.uint16), affine=data4.affine)
             header = odata.header
-            nii = processing.conform(nii, out_shape=(header["dim"][1], header["dim"][2], header["dim"][3]), voxel_size=(header["pixdim"][1], header["pixdim"][2], header["pixdim"][3]), order=0)
-            nib.save(nii, os.path.join(output_dir, f"{dirname}_168.nii"))
+            map = processing.conform(map, out_shape=(header["dim"][1], header["dim"][2], header["dim"][3]), voxel_size=(header["pixdim"][1], header["pixdim"][2], header["pixdim"][3]), order=0)
+            nib.save(map, os.path.join(output_dir, f"{dirname}_168.nii"))
+        
+        else:
+            nib.save(nii, os.path.join(output_dir, f"{save}")) 
+            df = add_row_csv(odata, map.get_fdata().astype(np.uint16), df, save)
+            df.to_csv(os.path.join(output_dir, f"{dirname}_volume.csv"), index=False)
+            
     return
 
 if __name__ == "__main__":
