@@ -24,7 +24,7 @@ https://pytorch.org/get-started/previous-versions/
 
 4. Go into the repository and install:
 ```
-cd OpenMAP-Di
+cd OpenMAP-D
 pip install -r requirements.txt
 ```
 
