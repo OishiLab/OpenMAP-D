@@ -8,9 +8,9 @@ import glob
 import re
 
 def convert_to_openmap_format(openmap_folder: Path, Input_folder: Path) -> None:
-    dwi_pathes =  sorted(glob.glob(os.path.join(Input_folder, "**/*_dwi.nii"), recursive=True) + glob.glob(os.path.join(Input_folder, "**/*_dwi.nii.gz"), recursive=True))
-    b0_pathes =  sorted(glob.glob(os.path.join(Input_folder, "**/*_b0.nii"), recursive=True) + glob.glob(os.path.join(Input_folder, "**/*_b0.nii.gz"), recursive=True))
-    color_pathes =  sorted(glob.glob(os.path.join(Input_folder, "**/*_color.nii"), recursive=True) + glob.glob(os.path.join(Input_folder, "**/*_color.nii.gz"), recursive=True))
+    dwi_pathes = sorted(glob.glob(os.path.join(Input_folder, "**/*_dwi.nii"), recursive=True) + glob.glob(os.path.join(Input_folder, "**/*_dwi.nii.gz"), recursive=True))
+    b0_pathes = sorted(glob.glob(os.path.join(Input_folder, "**/*_b0.nii"), recursive=True) + glob.glob(os.path.join(Input_folder, "**/*_b0.nii.gz"), recursive=True))
+    color_pathes = sorted(glob.glob(os.path.join(Input_folder, "**/*_color.nii"), recursive=True) + glob.glob(os.path.join(Input_folder, "**/*_color.nii.gz"), recursive=True))
     fa_pathes = sorted(glob.glob(os.path.join(Input_folder, "**/*_fa.nii"), recursive=True) + glob.glob(os.path.join(Input_folder, "**/*_fa.nii.gz"), recursive=True))
     md_pathes = sorted(glob.glob(os.path.join(Input_folder, "**/*_md.nii"), recursive=True) + glob.glob(os.path.join(Input_folder, "**/*_md.nii.gz"), recursive=True))
     e0_pathes = sorted(glob.glob(os.path.join(Input_folder, "**/*_e0.nii"), recursive=True) + glob.glob(os.path.join(Input_folder, "**/*_e0.nii.gz"), recursive=True))
@@ -34,7 +34,6 @@ def convert_to_openmap_format(openmap_folder: Path, Input_folder: Path) -> None:
         
         for i in range(3):
             basename = name + f"_0{i+2}.nii"
-            dtype = data.get_data_dtype()
             scan = np.asanyarray(data.dataobj)
             scan = scan.copy().view(scan.dtype[0]).reshape(scan.shape + (-1,))
             scan_RGB = scan[:, :, :, i]
@@ -46,18 +45,22 @@ def convert_to_openmap_format(openmap_folder: Path, Input_folder: Path) -> None:
         name = re.sub(r"_fa\.nii$", "", os.path.basename(path).replace(".gz",""), flags=re.IGNORECASE)
         data = nib.squeeze_image(nib.as_closest_canonical(nib.load(path)))
         nib.save(data, os.path.join(openmap_folder, f"{name}_05.nii"))
+    
     for path in md_pathes:
         name = re.sub(r"_md\.nii$", "", os.path.basename(path).replace(".gz",""), flags=re.IGNORECASE)
         data = nib.squeeze_image(nib.as_closest_canonical(nib.load(path)))
         nib.save(data, os.path.join(openmap_folder, f"{name}_06.nii"))
+    
     for path in e0_pathes:
         re.sub(r"_e0\.nii$", "", os.path.basename(path).replace(".gz",""), flags=re.IGNORECASE)
         data = nib.squeeze_image(nib.as_closest_canonical(nib.load(path)))
         nib.save(data, os.path.join(openmap_folder, f"{name}_07.nii"))
+    
     for path in e1_pathes:
         re.sub(r"_e1\.nii$", "", os.path.basename(path).replace(".gz",""), flags=re.IGNORECASE)
         data = nib.squeeze_image(nib.as_closest_canonical(nib.load(path)))
         nib.save(data, os.path.join(openmap_folder, f"{name}_08.nii"))
+    
     for path in e2_pathes:
         name = re.sub(r"_e2\.nii$", "", os.path.basename(path).replace(".gz",""), flags=re.IGNORECASE)
         data = nib.squeeze_image(nib.as_closest_canonical(nib.load(path)))
