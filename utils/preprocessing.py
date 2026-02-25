@@ -20,10 +20,9 @@ def N4_Bias_Field_Correction(input_path, output_path):
     sitk.WriteImage(corrected_image_full_resolution, output_path)
     return
 
-def preprocessing(ipath, save):
-    opath = f"N4/{save}"
-    os.makedirs("N4", exist_ok=True)
+def preprocessing(ipath, output_dir, save):
+    opath = os.path.join(output_dir, f"{save.replace('_00.nii', '_N4_dwi.nii').replace('_01.nii', '_N4_b0.nii')}")
     N4_Bias_Field_Correction(ipath, opath)
     odata = nib.squeeze_image(nib.as_closest_canonical(nib.load(opath)))
-    data = processing.conform(odata, out_shape=(256, 256, 256), voxel_size=(1.0, 1.0, 1.0), order=0)
+    data = processing.conform(odata, out_shape=(256, 256, 256), voxel_size=(1.0, 1.0, 1.0), order=1)
     return odata, data

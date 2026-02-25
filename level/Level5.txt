@@ -166,3 +166,5 @@
 166	CerebellumBranch-BLeft
 167	CerebellumBranch-BRight
 168	CSF
+169	OpticNurve-Left
+170	OpticNurve-Right
