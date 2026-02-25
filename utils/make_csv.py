@@ -4,7 +4,7 @@ def make_csv(parcellation, save):
     resolution = 1.0 * 1.0 * 1.0
     csv_path = "level/Level5.txt"
     df = pd.read_table(csv_path, names=["number","region"]).astype("str").set_index("number")
-    for i in range(168):
+    for i in range(170):
         i += 1
         volume = np.count_nonzero(parcellation==i) * resolution
         df.loc[str(i), save] = volume 
@@ -16,7 +16,7 @@ def add_row_csv(data, parcellation, df, save):
     modality = modality_dict[save[-6:-4]]
     csv_path = "level/Level5.txt"
     df2 = pd.read_table(csv_path, names=["number","region"]).astype("str").set_index("number")
-    for i in range(168):
+    for i in range(170):
         i += 1
         img = data.get_fdata().astype(np.float32) * (parcellation==i)
         volume = np.count_nonzero(parcellation==i)

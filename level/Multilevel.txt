@@ -167,3 +167,5 @@ Level 5	Level 4	Level 3	Level 2	Level 1	Level 5	Level 4	Level 3	Level 2	Level 1
 166	CerebellumBranch-BLeft	CerebellarPeripheralWMLeft	CerebellarWMLeft	CerebellarWMLeft	WMLeft	CerebellumBranch-BLeft	CerebellarPeripheralWMLeft	CerebellarWMLeft	CerebellarWMLeft	WMLeft
 167	CerebellumBranch-BRight	CerebellarPeripheralWMRight	CerebellarWMRight	CerebellarWMRight	WMRight	CerebellumBranch-BRight	CerebellarPeripheralWMRight	CerebellarWMRight	CerebellarWMRight	WMRight
 168	CSF	CSF	CSF	CSF	CSF	CSF	CSF	CSF	CSF	CSF
+169	OpticNurve-Left	OpticNurve-Left	OpticNurve-Left	OpticNurve-Left	OpticNurve-Left	OpticNurve-Left	OpticNurve-Left	OpticNurve-Left	OpticNurve-Left	OpticNurve-Left
+170	OpticNurve-Right	OpticNurve-Right	OpticNurve-Right	OpticNurve-Right	OpticNurve-Right	OpticNurve-Right	OpticNurve-Right	OpticNurve-Right	OpticNurve-Right	OpticNurve-Right

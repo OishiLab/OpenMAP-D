@@ -5,7 +5,6 @@ from utils.functions import normalize_dwib0
 from utils.functions import move_center
 from nibabel import processing
 
-
 def separate(voxel, model, device):
     model.eval()
     voxel = np.pad(voxel, [(0,0), (1, 1), (0, 0), (0, 0)], "constant", constant_values=voxel.min())
@@ -52,10 +51,15 @@ def hemisphere(out_e, data0, data1, hnet_c, hnet_a, shift, device):
     out_e = torch.argmax(out_e, 0).cpu().numpy()
     out_e = remove_small_areas(out_e, target_label=1)
     out_e = remove_small_areas(out_e, target_label=2)
+
+    seg_dilated = out_e.copy()
+    structure = np.ones((3,3,3))
+    for label in [4, 1, 2]:
+        mask = (out_e == label)
+        dilated = binary_dilation(mask, structure=structure, iterations=3)
+        valid_region = (out_e == 0)
+        expanded = dilated & valid_region
+        seg_dilated[expanded] = label
     
-    dilated_mask_1 = binary_dilation(out_e == 1, iterations=5).astype("int16")
-    dilated_mask_1[out_e == 2] = 2
-    dilated_mask_2 = binary_dilation(dilated_mask_1 == 2, iterations=5).astype("int16")*2
-    dilated_mask_2[dilated_mask_1 == 1] = 1
     torch.cuda.empty_cache()
-    return dilated_mask_2
+    return seg_dilated

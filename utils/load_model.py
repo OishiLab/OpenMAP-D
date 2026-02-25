@@ -8,17 +8,17 @@ def load_model(opt, device):
     ssnet.to(device)
     ssnet.eval()
 
-    pnet_c = UNet(5, 86)
+    pnet_c = UNet(5, 87)
     pnet_c.load_state_dict(torch.load(os.path.join(opt.m, "PNet/coronal.pth"), weights_only=True))
     pnet_c.to(device)
     pnet_c.eval()
 
-    pnet_s = UNet(5, 86)
+    pnet_s = UNet(5, 87)
     pnet_s.load_state_dict(torch.load(os.path.join(opt.m, "PNet/sagittal.pth"), weights_only=True))
     pnet_s.to(device)
     pnet_s.eval()
 
-    pnet_a = UNet(5, 86)
+    pnet_a = UNet(5, 87)
     pnet_a.load_state_dict(torch.load(os.path.join(opt.m, "PNet/axial.pth"), weights_only=True))
     pnet_a.to(device)
     pnet_a.eval()

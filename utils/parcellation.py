@@ -10,7 +10,7 @@ def parcellate(voxel, model, device):
     model.eval()
     voxel = np.pad(voxel, [(0, 0), (1, 1), (0, 0), (0, 0)], "constant", constant_values=voxel.min())
     with torch.inference_mode():
-        box = torch.zeros(224, 86, 224, 224)
+        box = torch.zeros(224, 87, 224, 224)
         for i in range(224):
             i += 1
             image = voxel[:,i,:,:]
