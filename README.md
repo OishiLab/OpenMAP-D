@@ -1,7 +1,7 @@
 ![OpenMAP_Logo_with_name](https://github.com/OishiLab/OpenMAP-T1/assets/64403395/9ce68146-eeb7-4ce0-bd49-73f1c7ded4d8)
 
 # OpenMAP-D
-**OpenMAP-D parcellates Adult's DTI into 168 anatomical regions based on JHU-atlas in 60 (sec/case).**<br>
+**OpenMAP-D parcellates Adult's DTI into 170 anatomical regions based on JHU-atlas in 60 (sec/case).**<br>
 (CSF label includes eyeball)
 
 ## Installation Instructions
@@ -67,12 +67,12 @@ INPUT_DIRNAME/
 OUTPUT_DIRNAME/
   ├ A/
   |   ├ A_0*.nii # input image
-  |   ├ A_volume.csv # volume information (mm^3)
-  |   └ A_168.nii # parcellation map
+  |   ├ A_volume.csv # volume information (mm^3) and optional information (depends on input image size)
+  |   └ A_170.nii # parcellation map
   └ B/
       ├ B_0*.nii
       ├ B_volume.csv
-      └ B_168.nii
+      └ B_170.nii
   |
   └ ...
 
